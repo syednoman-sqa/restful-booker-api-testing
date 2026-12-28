@@ -1,0 +1,15 @@
+ID,Endpoint,Method,Title,Input,Expected Status,Expected Result,Actual Result,Status
+API-001,/ping,GET,Check that the API is running,No input,201,API replies that it is up,"Status 201 Created, body says Created",Pass
+API-002,/auth,POST,Create token with valid login,"username admin, password password123",200,Response contains a token,"Status 200, token returned",Pass
+API-003,/auth,POST,Create token with wrong password,"username admin, password wrongpassword",200,Response says Bad credentials and has no token,"Status 200, response says Bad credentials, no token returned",Pass
+API-004,/booking,GET,Get all booking IDs,No input,200,A list of bookings with bookingid is returned,"Status 200, list of booking IDs returned",Pass
+API-005,/booking,POST,Create a booking with valid data,Valid booking body,200,Booking is created and a bookingid is returned with the same data I sent,"Status 200, bookingid returned and data matches what I sent",Pass
+API-006,/booking/{id},GET,Get the booking I created,Valid bookingid,200,Booking details match what I created,"Status 200, booking details match what I created",Pass
+API-007,/booking?firstname=Noman,GET,Filter bookings by firstname,Query firstname=Noman,200,A list is returned,"Status 200, list returned with my booking id",Pass
+API-008,/booking/{id},GET,Get a booking that does not exist,Booking id 99999999,404,Not Found,Status 404 Not Found,Pass
+API-009,/booking/{id},PUT,Update booking with a valid token,Full booking body + token,200,Booking is updated with the new data,"Status 200, lastname and total price updated",Pass
+API-010,/booking/{id},PUT,Update booking without a token,Full booking body and no token,403,Forbidden,Status 403 Forbidden,Pass
+API-011,/booking/{id},PATCH,Partial update with a valid token,Only firstname Nomi + token,200,Only firstname changes and other fields stay the same,"Status 200, only firstname changed, lastname stayed the same",Pass
+API-012,/booking,POST,Create a booking with a missing firstname,Body without firstname,400,A clear client error (bad request) is returned,"Status 500 Internal Server Error, no clear error message",Fail
+API-013,/booking/{id},DELETE,Delete booking with a valid token,Valid bookingid + token,201,Booking is deleted,"Status 201, booking deleted",Pass
+API-014,/booking/{id},GET,Get the deleted booking,The deleted bookingid,404,Not Found,Status 404 Not Found,Pass
